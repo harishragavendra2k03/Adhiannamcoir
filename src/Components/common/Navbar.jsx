@@ -69,7 +69,7 @@ const Navbar = () => {
         {/* Brand Logo */}
         <Link
           to="/"
-          onClick={closeMenus}
+          onClick={handleLogoClick}
           aria-label="Adhi Annam Coir Comforts home"
           className={`flex shrink-0 items-center rounded-lg bg-white/95 px-3 py-1 border border-[#E4D6C2]/70 shadow-sm transition-all duration-300 hover:border-[#A95332]/40 ${
             isScrolled ? 'h-11' : 'h-13'
