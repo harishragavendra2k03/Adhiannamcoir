@@ -1,5 +1,5 @@
 import { Globe2, Mail, MapPin, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -57,8 +57,17 @@ const brandActionLinks = [
 ]
 
 const Footer = () => {
+  const { pathname } = useLocation()
   const currentYear = new Date().getFullYear()
 
+  const handleLogoClick = () => {
+    if (pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }
+  
   return (
     <footer className="bg-[#292824] text-[#F5EFE5] border-t border-[#A95332]/20">
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 sm:px-8 lg:px-10 lg:pt-20">
@@ -70,6 +79,7 @@ const Footer = () => {
             </h2>
             <Link
               to="/"
+              onClick={handleLogoClick}
               aria-label="Adhi Annam Coir Comforts home"
               className="inline-flex rounded-xl bg-white px-3.5 py-2 border border-[#D3B58B]/40 transition-transform duration-200 hover:-translate-y-0.5"
             >
