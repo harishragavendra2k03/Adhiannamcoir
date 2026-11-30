@@ -43,6 +43,17 @@ const Navbar = () => {
     setIsProductsOpen(false)
   }
 
+  
+  const handleLogoClick = () => {
+    closeMenus()
+    if (pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }
+  
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 w-full border-b transition-all duration-300 ease-in-out bg-[#F5EFE5]/95 backdrop-blur-md ${
